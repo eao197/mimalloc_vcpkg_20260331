@@ -39,3 +39,9 @@
 
 # debug information files
 *.dwo
+
+# Vim temporary files
+.*.sw?
+
+# Build folders
+cmake_build*/
