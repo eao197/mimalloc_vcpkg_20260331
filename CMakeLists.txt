@@ -28,3 +28,7 @@ add_executable(mimalloc_case
 target_link_libraries(mimalloc_case
 	PRIVATE
 		$<IF:$<TARGET_EXISTS:mimalloc-static>,mimalloc-static,mimalloc>)
+if(WIN32)
+	set_property(TARGET mimalloc_case PROPERTY
+		MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
